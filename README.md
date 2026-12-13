@@ -18,9 +18,11 @@ Run it (`python run_demo.py`, or the Streamlit app) and it produces:
 - **6 duplicate listings prevented** — same part from both suppliers became
   one product, cheapest in-stock source won (e.g. Carrier fan motor:
   Supplier B $179.50 beats Supplier A $186.00)
-- **5 rows held for human review, never auto-synced** — missing cost
-  (price is never invented), discontinued, unreadable stock, missing SKU,
-  and one 44% supplier price spread flagged "verify before trusting either"
+- **4 rows rejected, never auto-synced** — missing cost (price is never
+  invented), discontinued, unreadable stock, missing SKU. That reconciles:
+  18 in = 8 synced + 6 duplicates superseded + 4 rejected. Held for
+  review shows 5 because it adds one 44% supplier price-spread flag on a
+  superseded duplicate, "verify before trusting either"
 - **A full audit log** — every row, what happened to it, and why
 - **A Shopify-import CSV** — handle, title, vendor, SKU, priced at your
   markup (35% default, slider in the app), inventory quantity
@@ -38,10 +40,12 @@ without running anything.
 - `run_demo.py` — headless run, writes `output/*.csv`.
 - `requirements.txt` — streamlit + pandas.
 
-## Deploy it (same as ClearTide)
+## Live
 
-Push this folder to a GitHub repo (e.g. `jules-ml/hvac-supplier-sync`),
-then Streamlit Community Cloud → New app → that repo → `app.py`.
+Deployed Dec 12, 2026 night and verified (Run sync: 18 in, 8 synced,
+6 duplicates prevented, 4 rejected, 5 held for review incl. 1 price-spread flag):
+https://hvac-supplier-sync-demo.streamlit.app/
+Repo: https://github.com/jules-ml/hvac-supplier-sync-demo
 Warm it up ~60 seconds before showing Zach, same as the ClearTide demo.
 
 ## Questions to ask Zach on the 15-minute call
@@ -56,9 +60,11 @@ Warm it up ~60 seconds before showing Zach, same as the ClearTide demo.
 
 ## Follow-up email, ready if he replies (do not send unapproved)
 
-> Zach — built the HVAC demo I mentioned: two messy supplier price lists
-> go in, one clean priced catalog comes out, duplicates merged, anything
-> sketchy held for review instead of synced blind, every decision logged.
+> Zach — built the HVAC demo I mentioned, it's live here:
+> https://hvac-supplier-sync-demo.streamlit.app/ (give it ~60 seconds to
+> wake, then hit Run sync). Two messy supplier price lists go in, one
+> clean priced catalog comes out, duplicates merged, anything sketchy
+> held for review instead of synced blind, every decision logged.
 > Happy to run it on one of your actual supplier files on our call so you
 > see it on your parts, not sample data. — Giulio
 

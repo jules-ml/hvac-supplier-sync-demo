@@ -38,6 +38,15 @@ if st.button("Run sync", type="primary"):
     c[2].metric("Duplicates prevented", r.stats["duplicates_prevented"])
     c[3].metric("Held for review", r.stats["exceptions_held"])
     c[4].metric("Out of stock (listed at 0)", r.stats["out_of_stock_listed"])
+    st.caption(
+        f"Reconciles: {r.stats['supplier_rows_in']} rows in = "
+        f"{r.stats['products_synced']} synced + "
+        f"{r.stats['duplicates_prevented']} duplicates superseded + "
+        f"{r.stats['rows_rejected']} rejected. "
+        f"Held for review ({r.stats['exceptions_held']}) = "
+        f"{r.stats['rows_rejected']} rejected + "
+        f"{r.stats['price_spread_flags']} price-spread flag(s) on "
+        f"superseded duplicates.")
 
     tab1, tab2, tab3, tab4 = st.tabs(
         ["Clean catalog", "Exceptions — human review", "Audit log", "Shopify export"])

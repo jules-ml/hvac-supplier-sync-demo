@@ -149,10 +149,16 @@ def run_sync(frames: dict[str, pd.DataFrame], margin_pct: float = 35.0) -> SyncR
     })
 
     exc = pd.DataFrame(exceptions)
+    rejected = int(sum(1 for a in audit if a["action"] == "EXCEPTION"))
     stats = {
         "supplier_rows_in": int(len(rows)),
         "products_synced": int(len(catalog)),
         "duplicates_prevented": int(sum(1 for a in audit if a["action"] == "SUPERSEDED")),
+        # Rejected rows never sync. Price-spread flags are extra review
+        # items on rows already counted as superseded duplicates, so
+        # exceptions_held can exceed rows_rejected — see app caption.
+        "rows_rejected": rejected,
+        "price_spread_flags": int(len(exc) - rejected),
         "exceptions_held": int(len(exc)),
         "out_of_stock_listed": int((catalog["stock"] == 0).sum()) if not catalog.empty else 0,
     }
